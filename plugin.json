@@ -1,0 +1,9 @@
+{
+  "name": "arra-vector-turbovec",
+  "version": "0.1.0",
+  "description": "TurboVec as an arra vector engine: adapter \"turbovec\" in vector-server.json or ORACLE_VECTOR_DB=turbovec. The engine is the TurboVec service (services/turbovec in arra-oracle-v3), which already speaks vector-proxy-v1. Moved out of core (arra-oracle-v3 #3143).",
+  "entry": "./index.ts",
+  "tier": "extra",
+  "vectorEngines": [{ "name": "turbovec", "protocol": "vector-proxy-v1", "endpoint": "http://127.0.0.1:8082" }],
+  "apiRoutes": [{ "path": "/api/plugins/arra-vector-turbovec/status", "methods": ["GET"], "handler": "status" }]
+}
