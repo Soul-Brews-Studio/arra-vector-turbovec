@@ -43,3 +43,5 @@ just check
 just test
 just prove     # arra's loader and factory (ARRA_SRC=/path/to/arra-oracle-v3): same requests as core's TurboVecAdapter; the checkout needs src/vector/engine-registry.ts (arra-oracle-v3 delta or later)
 ```
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.
