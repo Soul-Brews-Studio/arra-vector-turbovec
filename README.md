@@ -30,8 +30,8 @@ The endpoint is `vectorEngines[0].endpoint` in `plugin.json` (default `http://12
 
 ## Notes
 
-- Moved out of core in arra-oracle-v3 #3143. While core still carries its own `turbovec`, this plugin is refused at load (`vectorEngines.turbovec is a built-in engine name`): the built-in wins. See `PHASE-B.md`.
-- Core's adapter also read `ORACLE_TURBOVEC_URL` and `TURBOVEC_URL`; the registered engine does not (`PHASE-B.md`, item 1).
+- Moved out of core in arra-oracle-v3 #3143 (phase B): core no longer builds `turbovec`, so this plugin is what answers `adapter: "turbovec"`. Without it installed, a collection naming it fails with "moved to plugin ... which is not installed"; a config that uses only `lancedb` or `sqlite-vec` never needs it. See `PHASE-B.md`.
+- Core still resolves the endpoint the way its adapter did: the collection's own `endpoint`, then `ORACLE_TURBOVEC_URL`, then `TURBOVEC_URL`, then the manifest's `endpoint` (arra-oracle-v3 `src/vector/engine-env.ts`). The service takes no key or token, so there is no secret to place.
 - `services/turbovec` is not part of this plugin and stays in arra-oracle-v3.
 
 ## Development
